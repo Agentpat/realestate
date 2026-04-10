@@ -1,0 +1,90 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #ffffff;
+  border-bottom: 1px solid #eee;
+}
+
+/* Container for alignment */
+.nav-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo */
+.logo {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #111827;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+/* Links wrapper */
+.links {
+  display: flex;
+  gap: 25px;
+}
+
+/* Links */
+.link {
+  text-decoration: none;
+  color: #4b5563;
+  font-size: 0.95rem;
+  font-weight: 500;
+  position: relative;
+  transition: 0.2s ease;
+}
+
+/* Hover effect */
+.link:hover {
+  color: #111827;
+}
+
+/* Active link (VERY IMPORTANT) */
+.link.active {
+  color: #ff5a5f;
+}
+
+/* Underline animation */
+.link::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: #ff5a5f;
+  transition: width 0.2s ease;
+}
+
+.link:hover::after {
+  width: 100%;
+}
+
+.link.active::after {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .logo {
+    font-size: 1.1rem;
+  }
+}
